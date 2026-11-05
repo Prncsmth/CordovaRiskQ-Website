@@ -871,6 +871,10 @@ html.halloween .music-toggle {
  * Soft teal and red light behind each section, alternating sides, so the
  * whole page has the hero's control-room glow, not just the top.
  */
+/* Decorative light never makes the page scroll sideways (clip keeps sticky working). */
+main {
+  overflow-x: clip;
+}
 main > section:not(#top):not(.signal-strip) {
   position: relative;
   isolation: isolate;

@@ -51,7 +51,7 @@ export function RespondersSection() {
       intro="The responder side of the app, also limited by location."
     >
       <Reveal>
-        <ol aria-label="How a responder handles an SOS" className="responder-flow mb-10 flex items-center justify-between gap-2 sm:justify-start sm:gap-0">
+        <ol aria-label="How a responder handles an SOS" className="responder-flow mb-10 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:gap-0">
           {["SOS", "Accept", "Navigate", "Resolve"].map((label, i) => (
             <li key={label} className="flex items-center gap-2 sm:gap-0">
               {i > 0 ? <span aria-hidden className="flow-line hidden h-px w-16 sm:block lg:w-28" style={{ transitionDelay: `${i * 180}ms` }} /> : null}
