@@ -3,6 +3,7 @@ import { BloodDrips } from "@/components/halloween/decor";
 import { SoundToggle } from "@/components/halloween/sound-toggle";
 import { HeaderScroll } from "@/components/header-scroll";
 import { MobileNav } from "@/components/mobile-nav";
+import { MusicToggle } from "@/components/music-toggle";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
@@ -16,7 +17,7 @@ export function SiteHeader() {
       >
         Skip to content
       </a>
-      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+      <div className="relative mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 max-[389px]:px-3 sm:px-6">
         <a href="#top" aria-label={`${SITE.name} home`} className="shrink-0 rounded-lg">
           <Logo priority />
         </a>
@@ -39,6 +40,7 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1 sm:gap-2">
           <SoundToggle />
+          <MusicToggle />
           {/* Always usable: jumps to the download panel. */}
           <a
             href="#download"
