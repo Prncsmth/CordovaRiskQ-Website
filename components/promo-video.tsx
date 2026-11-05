@@ -22,7 +22,8 @@ export function PromoVideo() {
 
   return (
     <figure className="relative mx-auto max-w-5xl">
-      <div className="relative aspect-video overflow-hidden rounded-3xl bg-frame shadow-[0_40px_80px_-40px_rgba(200,16,46,0.55)] ring-1 ring-frame/10">
+      <div aria-hidden className="video-light pointer-events-none absolute -inset-10 -z-10" />
+      <div className="relative aspect-video overflow-hidden rounded-3xl border border-line bg-frame shadow-[0_40px_80px_-40px_rgb(0_0_0/0.9)]">
         <video
           ref={videoRef}
           src={SRC}

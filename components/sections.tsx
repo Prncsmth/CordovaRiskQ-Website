@@ -33,7 +33,7 @@ export function GeofenceSection() {
       eyebrow="Coverage area"
       title="Made for Cordova only"
       intro="SOS alerts and incident reports only send from inside the Municipality of Cordova, Cebu. Visiting from outside? Use 911 or your local hotline."
-      className="bg-surface"
+      className="section-glow-left"
     >
       <Reveal>
         <GeofenceCheck />
@@ -50,6 +50,18 @@ export function RespondersSection() {
       title="What happens after you ask"
       intro="The responder side of the app, also limited by location."
     >
+      <Reveal>
+        <ol aria-label="How a responder handles an SOS" className="responder-flow mb-10 flex items-center justify-between gap-2 sm:justify-start sm:gap-0">
+          {["SOS", "Accept", "Navigate", "Resolve"].map((label, i) => (
+            <li key={label} className="flex items-center gap-2 sm:gap-0">
+              {i > 0 ? <span aria-hidden className="flow-line hidden h-px w-16 sm:block lg:w-28" style={{ transitionDelay: `${i * 180}ms` }} /> : null}
+              <span className={`flow-node font-mono text-[0.68rem] font-semibold tracking-[0.16em] uppercase sm:text-xs ${i === 0 ? "flow-sos" : ""}`}>
+                {label}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </Reveal>
       <ResponderClips />
     </Section>
   );
@@ -109,7 +121,7 @@ export function HowItWorksSection() {
 
 export function GlanceBand() {
   return (
-    <section aria-label="At a glance" className="border-y border-line bg-panel">
+    <section aria-label="At a glance" className="glance-band border-y border-line">
       <dl className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4">
         {GLANCE.map((item, index) => (
           // Each Reveal is the dt/dd group itself, so the <dl> stays valid.
@@ -124,7 +136,7 @@ export function GlanceBand() {
             }
           >
             <dt className="font-mono text-xs tracking-wider text-muted uppercase">{item.label}</dt>
-            <dd className="font-display text-5xl font-bold text-brand tabular-nums sm:text-6xl">
+            <dd className="stat-glow font-headline text-5xl font-extrabold text-sos tabular-nums sm:text-6xl">
               <CountUp value={item.value} />
             </dd>
           </Reveal>
@@ -148,7 +160,7 @@ export function TickerBand() {
       </li>
     ));
   return (
-    <section aria-label="App capabilities" className="marquee overflow-hidden bg-brand py-4">
+    <section aria-label="App capabilities" data-loop="" className="signal-strip marquee overflow-hidden border-y border-signal/25 py-4">
       <ul className="marquee-track flex w-max gap-y-3">
         {row(false)}
         {row(true)}

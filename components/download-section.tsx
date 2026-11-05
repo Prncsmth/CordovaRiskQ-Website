@@ -33,7 +33,7 @@ export function DownloadSection() {
           <Eyebrow>Download</Eyebrow>
           <h2
             id="download-heading"
-            className="mt-4 font-display text-4xl leading-[1.08] font-bold tracking-tight text-balance text-ink sm:text-5xl"
+            className="mt-4 font-headline text-[2rem] leading-[1.1] font-extrabold tracking-tight text-balance text-ink sm:text-[2.75rem]"
           >
             Get CORDOVA RISKQ
           </h2>
@@ -42,7 +42,8 @@ export function DownloadSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={100} className="mt-10 overflow-hidden rounded-3xl border border-line bg-panel shadow-[0_30px_60px_-40px_rgba(23,24,26,0.35)]">
+        {/* Never faded in: the Download button and the hotline note are visible from the first paint. */}
+        <div className="download-card glass relative mt-10 overflow-hidden rounded-3xl shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]">
           <div className="flex flex-col gap-4 border-b border-line-muted p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
             <div>
               <Logo />
@@ -75,7 +76,7 @@ export function DownloadSection() {
               </p>
 
               <div className="mt-6 flex flex-col gap-3">
-                <DownloadButton describedBy="download-status" className="w-full" />
+                <DownloadButton describedBy="download-status" className="glow-red w-full" />
                 <a
                   href="#install"
                   className="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold text-brand transition-colors hover:bg-brand-tint"
@@ -119,21 +120,21 @@ export function DownloadSection() {
               ) : null}
             </div>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal delay={180} className="mt-6">
+        <div className="mt-6">
           <aside
             aria-label="Emergency notice"
-            className="flex gap-4 rounded-2xl border border-brand/20 bg-brand-tint p-5 sm:p-6"
+            className="flex gap-4 rounded-2xl border border-sos/40 bg-brand-tint p-5 sm:p-6"
           >
-            <PhoneCall aria-hidden className="mt-0.5 size-5 shrink-0 text-brand" />
+            <PhoneCall aria-hidden className="mt-0.5 size-5 shrink-0 text-sos" />
             <p className="text-sm leading-relaxed text-ink">
               <strong className="font-semibold">In a life-threatening emergency, call your local emergency hotline directly.</strong>{" "}
               CORDOVA RISKQ helps coordinate assistance but does not replace emergency calls, and SOS
               alerts and reports need an internet connection to reach responders.
             </p>
           </aside>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

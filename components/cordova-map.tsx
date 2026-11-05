@@ -53,12 +53,12 @@ export function CordovaMap({ you }: { you: { lat: number; lon: number } | null }
 
       // Dim everything outside Cordova, then draw the boundary itself.
       L.polygon([OUTER, RING], { stroke: false, fillColor: "#000000", fillOpacity: 0.35, interactive: false }).addTo(map);
-      // White halo under the red line keeps it readable over the imagery.
-      L.polygon(RING, { color: "#ffffff", weight: 6, opacity: 0.85, fill: false, interactive: false }).addTo(map);
+      // Dark halo under the teal line keeps it readable over the imagery.
+      L.polygon(RING, { color: "#06121a", weight: 7, opacity: 0.85, fill: false, interactive: false }).addTo(map);
       const boundary = L.polygon(RING, {
-        color: "#e11d48",
+        color: "#3fe0c5",
         weight: 3,
-        dashArray: "8 6",
+        dashArray: undefined,
         fillColor: "#c8102e",
         fillOpacity: 0,
         interactive: false,

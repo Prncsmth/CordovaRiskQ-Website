@@ -4,6 +4,7 @@ import { DownloadSection } from "@/components/download-section";
 import { HorrorDivider } from "@/components/halloween/decor";
 import { HalloweenLayer } from "@/components/halloween/halloween-layer";
 import { Hero } from "@/components/hero";
+import { MotionGuard } from "@/components/motion-guard";
 import {
   AboutSection,
   FaqSection,
@@ -24,18 +25,19 @@ export default function HomePage() {
     <>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
+        {/* Section order set by the owner (see the redesign spec). */}
         <Hero />
         <TickerBand />
         <FeatureTour />
         <AppGuideSection />
         <HorrorDivider />
-        <ShowcaseSection />
         <GeofenceSection />
         <HorrorDivider eyes="left" />
         <RespondersSection />
         <GlanceBand />
         <HowItWorksSection />
         <HorrorDivider />
+        <ShowcaseSection />
         <DownloadSection />
         <InstallGuideSection />
         <HorrorDivider eyes="left" />
@@ -45,6 +47,7 @@ export default function HomePage() {
         <FaqSection />
       </main>
       <SiteFooter />
+      <MotionGuard />
       <HalloweenLayer />
     </>
   );
