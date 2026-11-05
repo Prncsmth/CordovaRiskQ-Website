@@ -58,19 +58,19 @@ export function FeatureTour() {
               ))}
             </ol>
 
-            {/* Pinned mode only: one phone that turns and changes screen. */}
+            {/* Pinned mode only: the screens stand in a 3D ring that turns the active one to the front. */}
             <div className="tour-phone-wrap" aria-hidden>
               <div className="tour-glow" />
-              <div className="tour-phone">
+              <div className="tour-ring">
                 {tour.map((panel, i) => (
-                  <Image
+                  <div
                     key={panel.id}
-                    src={panel.shots[0].image}
-                    alt=""
-                    sizes="320px"
-                    data-step={i}
-                    className="tour-shot"
-                  />
+                    className="tour-ring-phone"
+                    data-ring={i}
+                    style={{ "--i": i } as CSSProperties}
+                  >
+                    <Image src={panel.shots[0].image} alt="" sizes="200px" className="tour-shot" />
+                  </div>
                 ))}
               </div>
               <ol className="tour-dots">

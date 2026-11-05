@@ -28,8 +28,13 @@ export function FeatureTourEnhancer() {
       section.style.setProperty("--tour-p", progress.toFixed(4));
       section.style.setProperty("--ry", `${tilt.rotateY.toFixed(2)}deg`);
       section.style.setProperty("--rx", `${tilt.rotateX.toFixed(2)}deg`);
-      const step = String(tourStep(progress, count));
-      if (section.dataset.step !== step) section.dataset.step = step;
+      const active = tourStep(progress, count);
+      const step = String(active);
+      if (section.dataset.step !== step) {
+        section.dataset.step = step;
+        // Turn the ring so the active screen faces the front.
+        section.style.setProperty("--angle", `${(-active * 360) / count}deg`);
+      }
     };
     const onScroll = () => {
       if (near && !frame) frame = requestAnimationFrame(update);
@@ -51,7 +56,7 @@ export function FeatureTourEnhancer() {
     const turnOff = () => {
       delete section.dataset.tour;
       delete section.dataset.step;
-      ["--tour-p", "--ry", "--rx"].forEach((v) => section.style.removeProperty(v));
+      ["--tour-p", "--ry", "--rx", "--angle"].forEach((v) => section.style.removeProperty(v));
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
