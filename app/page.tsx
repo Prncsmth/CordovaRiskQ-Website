@@ -1,4 +1,5 @@
 import { AppGuideSection } from "@/components/app-guide";
+import { FeatureTour } from "@/components/feature-tour";
 import { DownloadSection } from "@/components/download-section";
 import { HorrorDivider } from "@/components/halloween/decor";
 import { HalloweenLayer } from "@/components/halloween/halloween-layer";
@@ -25,6 +26,7 @@ export default function HomePage() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <TickerBand />
+        <FeatureTour />
         <AppGuideSection />
         <HorrorDivider />
         <ShowcaseSection />

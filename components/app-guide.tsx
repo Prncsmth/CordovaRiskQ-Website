@@ -4,6 +4,10 @@ import { Reveal } from "@/components/reveal";
 import { ScrollRail } from "@/components/scroll-rail";
 import { Section, cn } from "@/components/ui";
 import { GUIDE, type GuidePanel, type GuideTone } from "@/lib/content";
+import { TOUR_IDS, splitGuide } from "@/lib/tour";
+
+// The key screens are in the feature tour above; this rail has the rest.
+const { rest: MORE } = splitGuide(GUIDE, TOUR_IDS);
 
 export const TONES: Record<GuideTone, { panel: string; label: string; body: string; tip: string }> = {
   red: {
@@ -37,13 +41,13 @@ export function AppGuideSection() {
     <Section
       id="guide"
       eyebrow="App guide"
-      title="How to use CORDOVA RISKQ"
-      intro="A quick tour of the screens you'll use most — what each one is for and how to use it."
+      title="More of the app"
+      intro="Alerts, maps, routes, hotlines and settings: what each screen is for and how to use it."
       className="overflow-x-clip"
     >
       <Reveal>
         <ScrollRail label="App guide">
-          {GUIDE.map((panel, index) => (
+          {MORE.map((panel, index) => (
             <li key={panel.id} className="w-[82vw] shrink-0 sm:w-78">
               <GuideCard panel={panel} index={index} />
             </li>

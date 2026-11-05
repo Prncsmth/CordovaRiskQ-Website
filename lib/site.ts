@@ -26,7 +26,7 @@ export function getSiteUrl(): URL {
 
 export const NAV_LINKS = [
   { href: "#top", label: "Overview" },
-  { href: "#guide", label: "Guide" },
+  { href: "#tour", label: "Guide" },
   { href: "#showcase", label: "Showcase" },
   { href: "#how-it-works", label: "How it works" },
   { href: "#about", label: "About" },

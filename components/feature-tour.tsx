@@ -1,0 +1,87 @@
+import Image from "next/image";
+import { Lightbulb } from "lucide-react";
+import type { CSSProperties } from "react";
+import { FeatureTourEnhancer } from "@/components/feature-tour-enhancer";
+import { Eyebrow } from "@/components/ui";
+import { GUIDE } from "@/lib/content";
+import { TOUR_IDS, splitGuide } from "@/lib/tour";
+
+const { tour } = splitGuide(GUIDE, TOUR_IDS);
+
+/**
+ * The key features of the app. Rendered as plain cards (works without
+ * JavaScript, on phones and with reduced motion). On large screens the
+ * enhancer turns it into a pinned scene where one phone turns in 3D as you
+ * scroll and changes screen for each feature.
+ */
+export function FeatureTour() {
+  return (
+    <section
+      id="tour"
+      aria-labelledby="tour-heading"
+      className="feature-tour relative scroll-mt-16"
+      style={{ "--steps": tour.length } as CSSProperties}
+    >
+      <FeatureTourEnhancer />
+      <div className="tour-stage">
+        <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
+          <div className="tour-head max-w-2xl">
+            <Eyebrow>Feature tour</Eyebrow>
+            <h2 id="tour-heading" className="mt-4 font-display text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.05] font-bold tracking-tight text-balance">
+              Built for the moment you need help
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
+              The six screens that matter most in an emergency, and how to use each one.
+            </p>
+          </div>
+
+          <div className="tour-grid mt-12">
+            <ol className="tour-steps">
+              {tour.map((panel, i) => (
+                <li key={panel.id} className="tour-card glass rounded-3xl p-6" data-step={i}>
+                  <p className="font-mono text-[0.7rem] font-semibold tracking-[0.18em] text-signal uppercase">
+                    {String(i + 1).padStart(2, "0")} · {panel.label}
+                  </p>
+                  <h3 className="mt-3 font-display text-2xl leading-tight font-bold tracking-tight text-balance lg:text-[2rem]">
+                    {panel.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-muted lg:text-base">{panel.description}</p>
+                  <p className="mt-4 inline-flex items-start gap-1.5 rounded-xl bg-brand-tint px-3 py-2 text-xs leading-snug font-semibold text-ink">
+                    <Lightbulb aria-hidden className="mt-px size-3.5 shrink-0 text-sos" />
+                    {panel.tip}
+                  </p>
+                  {/* In card mode each step shows its own screenshot. */}
+                  <div className="tour-card-shot mx-auto mt-6 w-[62%] max-w-56 overflow-hidden rounded-[1.6rem] border-[5px] border-frame bg-frame shadow-[0_24px_40px_-18px_rgba(0,0,0,0.6)]">
+                    <Image src={panel.shots[0].image} alt={panel.shots[0].alt} sizes="224px" className="block h-auto w-full rounded-[1.25rem]" />
+                  </div>
+                </li>
+              ))}
+            </ol>
+
+            {/* Pinned mode only: one phone that turns and changes screen. */}
+            <div className="tour-phone-wrap" aria-hidden>
+              <div className="tour-glow" />
+              <div className="tour-phone">
+                {tour.map((panel, i) => (
+                  <Image
+                    key={panel.id}
+                    src={panel.shots[0].image}
+                    alt=""
+                    sizes="320px"
+                    data-step={i}
+                    className="tour-shot"
+                  />
+                ))}
+              </div>
+              <ol className="tour-dots">
+                {tour.map((panel, i) => (
+                  <li key={panel.id} data-step={i} />
+                ))}
+              </ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
