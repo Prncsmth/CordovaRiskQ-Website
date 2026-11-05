@@ -1,16 +1,18 @@
 import { Download } from "lucide-react";
 import { BloodDrips } from "@/components/halloween/decor";
 import { SoundToggle } from "@/components/halloween/sound-toggle";
+import { HeaderScroll } from "@/components/header-scroll";
 import { MobileNav } from "@/components/mobile-nav";
 import { Logo } from "@/components/ui";
 import { NAV_LINKS, SITE } from "@/lib/site";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-white/85 backdrop-blur supports-backdrop-filter:bg-white/70">
+    <header className="site-header sticky top-0 z-40 border-b border-line">
+      <HeaderScroll />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-panel focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
       >
         Skip to content
       </a>
@@ -21,7 +23,7 @@ export function SiteHeader() {
 
         {/* Floating pill navigation (desktop). */}
         <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
-          <ul className="flex w-max items-center gap-0.5 rounded-full border border-line bg-white/90 p-1 shadow-[0_1px_2px_rgba(23,24,26,0.05)]">
+          <ul className="flex w-max items-center gap-0.5 glass rounded-full p-1 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.6)]">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
                 <a
