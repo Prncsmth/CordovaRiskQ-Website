@@ -94,7 +94,7 @@ export function Section({ id, eyebrow, title, intro, children, className, center
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2
             id={headingId}
-            className="mt-4 font-display text-3xl leading-[1.1] font-bold tracking-tight text-balance text-ink sm:text-[2.75rem]"
+            className="mt-4 font-headline text-[1.7rem] leading-[1.12] font-extrabold tracking-tight text-balance text-ink sm:text-[2.35rem]"
           >
             {title}
           </h2>

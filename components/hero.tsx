@@ -36,11 +36,11 @@ export function Hero() {
       </div>
       <HalloweenHeroScene />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 *:min-w-0 pt-14 pb-20 sm:px-6 sm:pt-20 lg:min-h-[44rem] lg:grid-cols-[1.1fr_1fr] lg:gap-4 lg:pt-16 lg:pb-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 *:min-w-0 pt-10 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-6 lg:pb-16">
         <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
           <h1
             id="hero-heading"
-            className="font-wordmark text-[min(2.4rem,7vw)] leading-[1.02] tracking-tight text-ink uppercase sm:text-[min(3.1rem,6.6vw)] lg:text-[min(2.85rem,3.15vw)]"
+            className="font-headline text-[min(1.85rem,5.9vw)] leading-[1.08] font-extrabold tracking-tight text-ink uppercase sm:text-[min(2.5rem,5.2vw)] lg:text-[min(2.2rem,2.45vw)]"
           >
             {/* nowrap keeps "Geolocation-Based" on one line. */}
             <span className="block whitespace-nowrap">
@@ -89,19 +89,10 @@ export function Hero() {
               "The official Android APK has not been published yet. Check back on this page for the release."
             )}
           </p>
-
-          <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-line bg-panel/70 px-3 py-1.5 font-mono text-[0.68rem] tracking-wider text-muted uppercase backdrop-blur">
-            <span aria-hidden className="relative flex size-2">
-              <span className="absolute inline-flex size-full rounded-full bg-sos/60 motion-safe:animate-ping" />
-              <span className="relative inline-flex size-2 rounded-full bg-sos" />
-            </span>
-            How an SOS reaches a responder
-            <span aria-hidden className="size-2 rounded-full bg-signal" />
-          </p>
         </div>
 
-        {/* On desktop the phones sit lower and a little smaller, so the map's SOS area stays in view. */}
-        <div className="animate-fade-in relative lg:-mr-16 lg:translate-y-20 lg:scale-[0.84] lg:origin-bottom-right">
+        {/* The phones are the hero's highlight: a little larger on desktop. */}
+        <div className="animate-fade-in relative lg:-mr-20 lg:scale-[1.08] lg:origin-center">
           <HeroMapPhone className="absolute top-[16%] left-[3%] z-0 w-[30%] sm:left-[8%] sm:w-[26%] lg:top-[14%] lg:-left-[2%] lg:w-[34%]" />
           <div className="relative z-10">
             <HeroPhone />

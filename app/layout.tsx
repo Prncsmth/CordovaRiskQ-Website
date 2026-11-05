@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Inter, Sora } from "next/font/google";
+import { Archivo_Black, Inter, Sora, Unbounded } from "next/font/google";
 import { HALLOWEEN_THEME_SCRIPT } from "@/lib/halloween";
 import { SITE, getSiteUrl } from "@/lib/site";
 import "./globals.css";
@@ -25,6 +25,14 @@ const archivoBlack = Archivo_Black({
   variable: "--font-archivo-black",
   subsets: ["latin"],
   weight: "400",
+  display: "swap",
+});
+
+// Headlines: a wide, technical display face for the control-room design.
+const unbounded = Unbounded({
+  variable: "--font-unbounded",
+  subsets: ["latin"],
+  weight: ["600", "800"],
   display: "swap",
 });
 
@@ -71,7 +79,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // stays normal all year (reading the date here would make the page dynamic).
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${archivoBlack.variable}`}
+      className={`${inter.variable} ${sora.variable} ${archivoBlack.variable} ${unbounded.variable}`}
       suppressHydrationWarning
     >
       <head>
