@@ -123,6 +123,44 @@ The reasons, which should guide any choice this document leaves open:
     as glass panels with staggered reveals. FAQ open/close animates
     smoothly (already partly does).
 
+## Hard rule: Download and hotline always reachable (owner's emphasis)
+
+The Download APK button and the emergency-hotline information must be
+immediately accessible even if animations fail or JavaScript is disabled.
+In practice:
+
+- **In the page from the start:** both are in the server-rendered HTML,
+  visible and usable with JavaScript off. No client component is needed to
+  show them, and the download link is a plain `<a href>`.
+- **Never start hidden:** they never sit inside a hide-until-revealed
+  wrapper.
+  - Don't wrap them in `Reveal`, and don't give them an `opacity: 0`
+    start, so they are visible even if an animation or observer never
+    fires.
+  - Decorative motion around them (glow, sheen) may run, but their own
+    resting state is fully visible.
+- **Header button:** the header Download button stays visible at every
+  width and scroll position, and nothing ever covers it (the hero art, the
+  pinned tour, overlays).
+- **Hotline note:** the hotline note in the Download section stays in the
+  normal page flow, readable, and never covered by decoration.
+- **Reveal effects in general:** keep the current safe pattern, where
+  content is visible by default and only hidden once JavaScript has armed
+  the reveal. The pinned 3D tour must also show its content without
+  JavaScript, through the plain card layout.
+- **Fix found while checking this:** today `<html>` ships with the
+  `halloween` class and a script removes it out of season. That means
+  visitors with JavaScript off would see Halloween decorations all year.
+  - Flip it: ship without the class, and let the inline script add it
+    during the season. It runs before first paint, so there's still no
+    flash.
+  - Update `HALLOWEEN_THEME_SCRIPT` and its tests to match.
+- **Check:**
+  - Load the built page with JavaScript disabled and confirm the Download
+    button (header, hero and Download section) and the hotline note are
+    visible and the link works.
+  - Do the same with `prefers-reduced-motion: reduce`.
+
 ## Motion rules
 
 - **Easing and timing:** one shared curve (the current `--ease-out-soft`).
