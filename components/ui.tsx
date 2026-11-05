@@ -51,7 +51,7 @@ export const buttonStyles = {
   ),
   secondary: cn(
     BUTTON_BASE,
-    "border border-line bg-white text-ink",
+    "glass border border-line text-ink",
     "hover:-translate-y-px hover:border-faint hover:bg-surface",
     "active:translate-y-0 active:scale-[0.98]",
   ),

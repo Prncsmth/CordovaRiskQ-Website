@@ -46,7 +46,7 @@ export function GeofenceCheck() {
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
-      <figure className="relative overflow-hidden rounded-3xl border border-line bg-white p-2 sm:p-3">
+      <figure className="relative overflow-hidden rounded-3xl border border-line bg-panel p-2 sm:p-3">
         <CordovaMap you={located ? { lat: status.lat, lon: status.lon } : null} />
         <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pt-3 pb-1 text-xs text-muted">
           <span className="inline-flex items-center gap-1.5">
@@ -63,7 +63,7 @@ export function GeofenceCheck() {
         </figcaption>
       </figure>
 
-      <div className="rounded-3xl border border-line bg-white p-6 sm:p-8">
+      <div className="rounded-3xl border border-line bg-panel p-6 sm:p-8">
         <h3 className="font-display text-2xl font-bold tracking-tight text-ink">Are you inside Cordova?</h3>
         <p className="mt-2 leading-relaxed text-muted">
           Check with the same boundary the app uses. Your location stays in your browser.

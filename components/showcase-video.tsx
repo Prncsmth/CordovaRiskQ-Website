@@ -74,7 +74,7 @@ export function ShowcaseVideo({ clip, label, videoRef: externalRef, onTime, onEn
         type="button"
         onClick={toggle}
         aria-label={playing ? "Pause video" : "Play video"}
-        className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full bg-ink/75 text-white backdrop-blur transition duration-200 ease-out-soft hover:bg-ink active:scale-95"
+        className="absolute right-3 bottom-3 inline-flex size-10 items-center justify-center rounded-full bg-frame/75 text-white backdrop-blur transition duration-200 ease-out-soft hover:bg-frame active:scale-95"
       >
         {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4 translate-x-px" />}
       </button>
@@ -149,7 +149,7 @@ export function ClipSteps({ steps, active, onSelect, className, compact }: ClipS
                   aria-hidden
                   className={cn(
                     "flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs",
-                    current ? "bg-brand text-white" : "bg-white text-faint ring-1 ring-line",
+                    current ? "bg-brand text-white" : "bg-panel text-faint ring-1 ring-line",
                   )}
                 >
                   {index + 1}

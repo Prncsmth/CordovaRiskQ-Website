@@ -25,7 +25,7 @@ export function DownloadSection() {
     <section
       id="download"
       aria-labelledby="download-heading"
-      className="relative isolate overflow-hidden bg-[radial-gradient(90%_60%_at_50%_0%,#fdecea_0%,#ffffff_70%)] py-20 sm:py-28"
+      className="relative isolate overflow-hidden bg-[radial-gradient(90%_60%_at_50%_0%,rgb(200_16_46/0.16)_0%,transparent_70%)] py-20 sm:py-28"
     >
       <div aria-hidden className="bg-dots absolute inset-0 -z-10 opacity-70" />
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
@@ -42,7 +42,7 @@ export function DownloadSection() {
           </p>
         </Reveal>
 
-        <Reveal delay={100} className="mt-10 overflow-hidden rounded-3xl border border-line bg-white shadow-[0_30px_60px_-40px_rgba(23,24,26,0.35)]">
+        <Reveal delay={100} className="mt-10 overflow-hidden rounded-3xl border border-line bg-panel shadow-[0_30px_60px_-40px_rgba(23,24,26,0.35)]">
           <div className="flex flex-col gap-4 border-b border-line-muted p-6 sm:flex-row sm:items-start sm:justify-between sm:p-8">
             <div>
               <Logo />

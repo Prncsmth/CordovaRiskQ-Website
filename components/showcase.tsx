@@ -78,7 +78,7 @@ export function Showcase() {
                 "inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 font-mono text-xs font-semibold tracking-wide uppercase transition duration-200 ease-out-soft",
                 selected
                   ? "border-brand bg-brand text-white shadow-[0_6px_16px_-8px_rgba(200,16,46,0.6)]"
-                  : "border-line bg-white text-muted hover:border-faint hover:text-ink",
+                  : "border-line bg-panel text-muted hover:border-faint hover:text-ink",
               )}
             >
               <TabIcon aria-hidden className="size-4" />
@@ -93,7 +93,7 @@ export function Showcase() {
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${item.id}`}
         tabIndex={0}
-        className="mt-6 overflow-hidden rounded-3xl border border-line bg-white"
+        className="mt-6 overflow-hidden rounded-3xl border border-line bg-panel"
       >
         {/* Keyed so the video and step state reset when the tab changes. */}
         <ShowcasePanel key={item.id} item={item} onEnded={next} />
@@ -129,7 +129,7 @@ function ShowcasePanel({ item, onEnded }: { item: ShowcaseItem; onEnded: () => v
         </div>
       </div>
 
-      <div className="media-in relative flex items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#ffffff_0%,#fff7f5_45%,#fdecea_100%)] p-6 ring-1 ring-line sm:p-8">
+      <div className="media-in relative flex items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#0f2733_0%,#0b1e29_45%,#081720_100%)] p-6 ring-1 ring-line sm:p-8">
         <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -top-24 -right-24 size-80" fill="none">
           <circle cx="200" cy="200" r="190" stroke="#c8102e" strokeOpacity="0.1" />
           <circle cx="200" cy="200" r="140" stroke="#c8102e" strokeOpacity="0.14" />
@@ -153,8 +153,8 @@ function ShowcasePanel({ item, onEnded }: { item: ShowcaseItem; onEnded: () => v
 export function PhoneFrame({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <figure className={className}>
-      <div className="overflow-hidden rounded-[2.1rem] border-[7px] border-ink bg-ink shadow-[0_34px_60px_-30px_rgba(23,24,26,0.6)]">
-        <div className="overflow-hidden rounded-[1.6rem] bg-white">{children}</div>
+      <div className="overflow-hidden rounded-[2.1rem] border-[7px] border-frame bg-frame shadow-[0_34px_60px_-30px_rgba(23,24,26,0.6)]">
+        <div className="overflow-hidden rounded-[1.6rem] bg-paper">{children}</div>
       </div>
     </figure>
   );

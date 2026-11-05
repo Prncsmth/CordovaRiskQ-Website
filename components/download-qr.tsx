@@ -42,7 +42,7 @@ export function DownloadQr({ href }: DownloadQrProps) {
 
   return (
     <figure className="flex w-full min-w-0 flex-col items-center gap-4 rounded-2xl border border-line bg-surface p-4 text-center sm:flex-row sm:text-left">
-      <div className="relative size-36 shrink-0 rounded-xl border border-line bg-white p-2.5 sm:size-40">
+      <div className="relative size-36 shrink-0 rounded-xl border border-line bg-paper p-2.5 sm:size-40">
         {svg ? (
           <div
             role="img"

@@ -131,7 +131,7 @@ export function HeroMapPhone({ className }: { className?: string }) {
   return (
     <figure className={className}>
       <div className="phone-float [animation-delay:-3s]">
-        <div className="relative rotate-[-9deg] overflow-hidden rounded-[2rem] border-[6px] border-ink bg-ink shadow-[0_40px_60px_-30px_rgba(23,24,26,0.6)]">
+        <div className="relative rotate-[-9deg] overflow-hidden rounded-[2rem] border-[6px] border-frame bg-frame shadow-[0_40px_60px_-30px_rgba(23,24,26,0.6)]">
           <div className="relative overflow-hidden rounded-[1.55rem]">
             <Image
               src={mapScreen}

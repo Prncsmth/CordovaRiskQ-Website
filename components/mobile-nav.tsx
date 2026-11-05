@@ -39,7 +39,7 @@ export function MobileNav() {
         id={panelId}
         aria-label="Mobile"
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-line bg-white shadow-sm"
+        className="absolute inset-x-0 top-full border-b border-line bg-panel shadow-sm"
       >
         <ul className="mx-auto flex max-w-6xl flex-col px-4 py-2 sm:px-6">
           {NAV_LINKS.map((link) => (

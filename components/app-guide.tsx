@@ -10,10 +10,10 @@ export const TONES: Record<GuideTone, { panel: string; label: string; body: stri
     panel: "bg-[linear-gradient(165deg,#d4183a_0%,#c8102e_45%,#9c0c24_100%)] text-white",
     label: "text-white/75",
     body: "text-white/85",
-    tip: "bg-white text-brand",
+    tip: "bg-paper text-brand",
   },
   light: {
-    panel: "bg-[linear-gradient(165deg,#ffffff_0%,#fff7f5_50%,#fdecea_100%)] text-ink ring-1 ring-line ring-inset",
+    panel: "bg-[linear-gradient(165deg,#0f2733_0%,#0b1e29_55%,#081720_100%)] text-ink ring-1 ring-line ring-inset",
     label: "text-brand",
     body: "text-muted",
     tip: "bg-brand text-white",
@@ -28,7 +28,7 @@ export const TONES: Record<GuideTone, { panel: string; label: string; body: stri
     panel: "bg-[linear-gradient(165deg,#13909c_0%,#0e7b86_50%,#0a5d66_100%)] text-white",
     label: "text-white/75",
     body: "text-white/85",
-    tip: "bg-white text-tide",
+    tip: "bg-paper text-[#0a5d66]",
   },
 };
 
@@ -103,7 +103,7 @@ export function Phone({ shot, className }: { shot: GuidePanel["shots"][number]; 
   return (
     <div
       className={cn(
-        "overflow-hidden rounded-[1.6rem] border-[5px] border-ink bg-ink shadow-[0_24px_40px_-18px_rgba(0,0,0,0.55)]",
+        "overflow-hidden rounded-[1.6rem] border-[5px] border-frame bg-frame shadow-[0_24px_40px_-18px_rgba(0,0,0,0.55)]",
         className,
       )}
     >

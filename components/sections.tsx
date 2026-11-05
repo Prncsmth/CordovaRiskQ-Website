@@ -109,7 +109,7 @@ export function HowItWorksSection() {
 
 export function GlanceBand() {
   return (
-    <section aria-label="At a glance" className="border-y border-line bg-white">
+    <section aria-label="At a glance" className="border-y border-line bg-panel">
       <dl className="mx-auto grid max-w-6xl grid-cols-2 px-4 sm:px-6 lg:grid-cols-4">
         {GLANCE.map((item, index) => (
           // Each Reveal is the dt/dd group itself, so the <dl> stays valid.
@@ -144,7 +144,7 @@ export function TickerBand() {
         className="flex items-center gap-6 px-3 font-mono text-xs font-semibold tracking-[0.16em] whitespace-nowrap text-white/90 uppercase"
       >
         {item}
-        <span aria-hidden className="size-1.5 rounded-full bg-white/50" />
+        <span aria-hidden className="size-1.5 rounded-full bg-signal" />
       </li>
     ));
   return (
@@ -170,7 +170,7 @@ export function InstallGuideSection() {
           {INSTALL_STEPS.map((step, index) => (
             <li key={step.title}>
               <Reveal delay={Math.min(index, 3) * 60}>
-                <div className="flex gap-4 rounded-2xl border border-line bg-white p-5">
+                <div className="flex gap-4 rounded-2xl border border-line bg-panel p-5">
                   <span
                     aria-hidden
                     className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-brand/25 bg-brand-tint font-mono text-sm font-semibold text-brand"
@@ -240,7 +240,7 @@ export function AboutSection() {
           return (
             <li key={item.question}>
               <Reveal delay={index * 100} className="h-full">
-                <article className="flex h-full flex-col rounded-3xl border border-line bg-white p-7">
+                <article className="flex h-full flex-col rounded-3xl border border-line bg-panel p-7">
                   <span className="flex size-12 items-center justify-center rounded-2xl bg-brand text-white shadow-[0_8px_18px_-8px_rgba(200,16,46,0.6)]">
                     <Icon aria-hidden className="size-6" />
                   </span>
@@ -284,7 +284,7 @@ export function ReviewsSection() {
 export function FaqSection() {
   return (
     <Section id="faq" eyebrow="FAQ" title="Frequently asked questions." centered>
-      <div className="mx-auto max-w-3xl divide-y divide-line rounded-3xl border border-line bg-white">
+      <div className="mx-auto max-w-3xl divide-y divide-line rounded-3xl border border-line bg-panel">
         {FAQS.map((faq, index) => (
           <Reveal key={faq.id} delay={Math.min(index, 7) * 60}>
             <details id={`faq-${faq.id}`} className="faq-item group">

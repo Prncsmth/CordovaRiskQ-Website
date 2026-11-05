@@ -93,7 +93,7 @@ function ReviewWall({ state }: { state: LoadState }) {
   }
   if (state.kind === "error" || state.reviews.length === 0) {
     return (
-      <div className="mx-auto flex max-w-xl flex-col items-center gap-2 rounded-3xl border border-dashed border-line bg-white p-8 text-center">
+      <div className="mx-auto flex max-w-xl flex-col items-center gap-2 rounded-3xl border border-dashed border-line bg-panel p-8 text-center">
         <MessageSquare aria-hidden className="size-7 text-faint" />
         <p className="font-semibold text-ink">
           {state.kind === "error" ? "Reviews are unavailable right now" : "No reviews yet"}
@@ -108,7 +108,7 @@ function ReviewWall({ state }: { state: LoadState }) {
   return (
     <ul className="columns-1 gap-5 sm:columns-2 lg:columns-3">
       {state.reviews.map((review) => (
-        <li key={review.id} className="mb-5 break-inside-avoid rounded-3xl bg-white p-6 shadow-[0_1px_2px_rgba(23,24,26,0.04),0_8px_24px_-12px_rgba(23,24,26,0.12)]">
+        <li key={review.id} className="mb-5 break-inside-avoid rounded-3xl bg-panel p-6 shadow-[0_1px_2px_rgba(23,24,26,0.04),0_8px_24px_-12px_rgba(23,24,26,0.12)]">
           <div className="flex items-center justify-between gap-3">
             <Stars value={review.rating} />
             <span className="text-xs font-medium text-faint">
@@ -198,7 +198,7 @@ function ReviewForm() {
   const field =
     "mt-1.5 w-full rounded-xl border border-line bg-surface px-3.5 py-2.5 text-ink outline-none transition focus:border-brand focus:ring-4 focus:ring-brand/15";
   return (
-    <form onSubmit={submit} className="rounded-3xl bg-white p-6 shadow-[0_8px_24px_-12px_rgba(23,24,26,0.18)] sm:p-8" noValidate>
+    <form onSubmit={submit} className="rounded-3xl bg-panel p-6 shadow-[0_8px_24px_-12px_rgba(23,24,26,0.18)] sm:p-8" noValidate>
       <div className="flex items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-xl bg-brand text-white">
           <PenLine aria-hidden className="size-5" />
