@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Lightbulb } from "lucide-react";
+import { ChevronLeft, ChevronRight, Lightbulb } from "lucide-react";
 import type { CSSProperties } from "react";
 import { FeatureTourEnhancer } from "@/components/feature-tour-enhancer";
 import { Eyebrow } from "@/components/ui";
@@ -10,9 +10,8 @@ const { tour } = splitGuide(GUIDE, TOUR_IDS);
 
 /**
  * The key features of the app. Rendered as plain cards (works without
- * JavaScript, on phones and with reduced motion). On large screens the
- * enhancer turns it into a pinned scene where one phone turns in 3D as you
- * scroll and changes screen for each feature.
+ * JavaScript). With JavaScript the enhancer turns it into a 3D ring of phones
+ * that the visitor turns with the left and right buttons.
  */
 export function FeatureTour() {
   return (
@@ -27,7 +26,7 @@ export function FeatureTour() {
         <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 sm:py-28">
           <div className="tour-head max-w-2xl">
             <Eyebrow>Feature tour</Eyebrow>
-            <h2 id="tour-heading" className="mt-4 font-display text-[clamp(2rem,4.6vw,3.25rem)] leading-[1.05] font-bold tracking-tight text-balance">
+            <h2 id="tour-heading" className="mt-4 font-headline text-[clamp(1.7rem,3.8vw,2.6rem)] leading-[1.1] font-extrabold tracking-tight text-balance">
               Built for the moment you need help
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">
@@ -58,7 +57,7 @@ export function FeatureTour() {
               ))}
             </ol>
 
-            {/* Pinned mode only: the screens stand in a 3D ring that turns the active one to the front. */}
+            {/* Ring mode only: the screens stand in a 3D ring that turns the active one to the front. */}
             <div className="tour-phone-wrap" aria-hidden>
               <div className="tour-glow" />
               <div className="tour-ring">
@@ -73,11 +72,18 @@ export function FeatureTour() {
                   </div>
                 ))}
               </div>
-              <ol className="tour-dots">
-                {tour.map((panel, i) => (
-                  <li key={panel.id} data-step={i} />
-                ))}
-              </ol>
+            </div>
+
+            {/* Ring controls; only shown once JavaScript has switched the ring on. */}
+            <div className="tour-controls">
+              <button type="button" data-tour-prev aria-label="Previous feature" className="tour-arrow">
+                <ChevronLeft aria-hidden className="size-6" />
+              </button>
+              {/* "Feature 2 of 6": announced to screen readers only, not shown on screen. */}
+              <p data-tour-status aria-live="polite" className="sr-only" />
+              <button type="button" data-tour-next aria-label="Next feature" className="tour-arrow">
+                <ChevronRight aria-hidden className="size-6" />
+              </button>
             </div>
           </div>
         </div>
