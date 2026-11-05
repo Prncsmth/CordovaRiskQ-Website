@@ -66,11 +66,12 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // "halloween" is the default; the inline script removes it outside the season
-    // before first paint (reading the date here would make the page dynamic).
+    // The page ships in the normal design; the inline script adds "halloween"
+    // during the season, before first paint. Without JavaScript the site
+    // stays normal all year (reading the date here would make the page dynamic).
     <html
       lang="en"
-      className={`halloween ${inter.variable} ${sora.variable} ${archivoBlack.variable}`}
+      className={`${inter.variable} ${sora.variable} ${archivoBlack.variable}`}
       suppressHydrationWarning
     >
       <head>

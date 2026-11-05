@@ -80,7 +80,8 @@ describe("session flags", () => {
 
 describe("HALLOWEEN_THEME_SCRIPT", () => {
   const run = (iso: string) => {
-    const classes = new Set<string>(["halloween"]);
+    // The page now ships without the class; the script adds it in season.
+    const classes = new Set<string>();
     const document = {
       documentElement: {
         classList: {
@@ -102,7 +103,7 @@ describe("HALLOWEEN_THEME_SCRIPT", () => {
     return classes.has("halloween");
   };
 
-  it("keeps the class in season", () => expect(run("2026-10-24T12:00:00+08:00")).toBe(true));
+  it("adds the class in season when the page ships without it", () => expect(run("2026-10-24T12:00:00+08:00")).toBe(true));
   it("removes the class after Halloween", () => expect(run("2026-11-02T12:00:00+08:00")).toBe(false));
 });
 
