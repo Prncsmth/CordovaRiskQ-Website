@@ -1,6 +1,6 @@
 # CORDOVA RISKQ site redesign: "live map control room"
 
-Date: 2026-11-06 · Status: draft for approval
+Date: 2026-11-06 · Status: approved by the owner 2026-11-06
 
 ## Intent
 
@@ -73,6 +73,51 @@ The reasons, which should guide any choice this document leaves open:
   backdrop blur) and a faint map-grid texture behind sections.
 - **Phone screenshots and the video stay as they are.** They are real app
   screens.
+
+## Owner's final conditions (added at approval)
+
+1. **Download is always reachable.**
+   - Desktop: always visible in the navigation.
+   - Mobile: reachable without scrolling back to the top. The header is
+     sticky and its Download button never hides.
+   - The APK download logic stays untouched.
+2. **The map is geographically accurate.** The hero map, and every map
+   animation, uses the real municipal boundary from
+   `lib/cordova-boundary.ts`, projected faithfully. No hand-drawn or
+   decorative approximation of Cordova.
+3. **The 3D phone stays light.** Existing screenshots, CSS transforms and
+   opacity transitions only. No WebGL, no canvas, no continuously
+   rendering 3D scene.
+4. **The emergency information is protected.** The hotline note stays
+   readable and in the open. It is never hidden behind animations,
+   overlays or a collapsible section.
+5. **Every animation has a fallback.** If scroll-driven animations aren't
+   supported, or JavaScript is off, the phone tour becomes a normal
+   card-based feature presentation, with no blank spaces or broken layout.
+6. **Keep it bold.** Don't simplify the creative direction into an
+   ordinary dark landing page. The animated Cordova map is the signature
+   visual.
+
+**Final page order (owner's):**
+
+1. Hero
+2. Signal strip
+3. 3D feature tour
+4. App guide (remaining screens)
+5. Coverage map
+6. Responders
+7. Statistics
+8. How it works
+9. See it in action (showcase videos)
+10. Download
+11. Install guide
+12. About
+13. Reviews
+14. FAQ
+15. Footer
+
+*My call:* the "whole system" video stays with How it works, where it is
+today.
 
 ## Sections
 
