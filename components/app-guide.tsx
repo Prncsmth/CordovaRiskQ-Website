@@ -17,7 +17,7 @@ export const TONES: Record<GuideTone, { panel: string; label: string; body: stri
     tip: "bg-paper text-brand",
   },
   light: {
-    panel: "bg-[linear-gradient(165deg,#0f2733_0%,#0b1e29_55%,#081720_100%)] text-ink ring-1 ring-line ring-inset",
+    panel: "bg-[linear-gradient(165deg,rgb(0_0_0/0.35)_0%,rgb(0_0_0/0.2)_100%)] text-ink ring-1 ring-line ring-inset",
     label: "text-brand",
     body: "text-muted",
     tip: "bg-brand text-white",

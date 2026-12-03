@@ -1,16 +1,16 @@
-import { Check, Play } from "lucide-react";
+import { MapPin, Navigation, Phone, Siren } from "lucide-react";
+import Image from "next/image";
 import type { CSSProperties } from "react";
+import cordovaSeal from "@/public/brand/cordova-seal-hero.webp";
 import { DownloadButton } from "@/components/download-button";
 import { HalloweenHeroScene } from "@/components/halloween/hero-scene";
 import { PumpkinButton } from "@/components/halloween/pumpkin-button";
-import { HeroMap } from "@/components/hero-map";
 import { HeroMapPhone, HeroPhone } from "@/components/hero-phone";
-import { RotatingText } from "@/components/rotating-text";
-import { buttonStyles } from "@/components/ui";
-import { HERO_CHECKS, HERO_ROTATING } from "@/lib/content";
-import { release } from "@/lib/release";
 
 const rise = (delay: number) => ({ "--rise-delay": `${delay}ms` }) as CSSProperties;
+
+/** Small overlapping icons in the trust row: SOS, location, live tracking, hotlines. */
+const TRUST_ICONS = [Siren, MapPin, Navigation, Phone];
 
 /** Headline words appear one after another (CSS only; see .hero-word). */
 function Words({ text, start }: { text: string; start: number }) {
@@ -28,66 +28,86 @@ function Words({ text, start }: { text: string; start: number }) {
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-heading" className="relative isolate overflow-hidden">
-      {/* Signature visual: the real Cordova boundary, behind the content. */}
-      <div aria-hidden className="hero-map-wrap pointer-events-none absolute inset-0 -z-10">
-        <HeroMap className="absolute top-1/2 left-1/2 h-[118%] w-auto max-w-none -translate-x-1/2 -translate-y-1/2 opacity-35 lg:left-[64%] lg:h-[112%] lg:opacity-100" />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,var(--color-night)_0%,rgb(6_18_26/0.55)_42%,transparent_70%)] max-lg:bg-[linear-gradient(180deg,rgb(6_18_26/0.6)_0%,rgb(6_18_26/0.2)_45%,var(--color-night)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-b from-transparent to-night" />
-      </div>
+      {/* The bridge photo and red overlay come from PageBackground, shared by the whole page. */}
       <HalloweenHeroScene />
 
-      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 *:min-w-0 pt-10 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-6 lg:pb-16">
-        <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <div className="mx-auto grid max-w-6xl items-center gap-6 px-4 *:min-w-0 pt-10 pb-20 sm:px-6 sm:pt-14 lg:grid-cols-[1.25fr_1fr] lg:gap-6 lg:pt-6 lg:pb-16">
+        <div className="@container relative flex flex-col items-center text-center lg:items-start lg:text-left">
+          {/* The Cordova seal as a faint watermark behind the text, with a soft red halo. */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-1/2 -z-10 aspect-square w-[min(100%,30rem)] -translate-x-1/2 -translate-y-1/2"
+          >
+            <div className="absolute -inset-[12%] rounded-full bg-[radial-gradient(circle,rgb(200_16_46/0.35)_0%,transparent_65%)] blur-2xl" />
+            <div className="absolute -inset-[5%] rounded-full border border-white/10" />
+            <Image
+              src={cordovaSeal}
+              alt=""
+              fill
+              sizes="(min-width: 1024px) 30rem, 100vw"
+              className="rounded-full opacity-[0.16]"
+            />
+          </div>
+          {/*
+            Bold sentence-case headline with the key phrase in a white pill.
+            Two lines from sm up; the size follows the column width (cqi), so
+            each line fits on one row. Small phones wrap naturally instead.
+          */}
           <h1
             id="hero-heading"
-            className="font-headline text-[min(1.85rem,5.9vw)] leading-[1.08] font-extrabold tracking-tight text-ink uppercase sm:text-[min(2.5rem,5.2vw)] lg:text-[min(2.2rem,2.45vw)]"
+            className="w-full font-sans text-[clamp(2.6rem,11.5vw,3.6rem)] leading-[1.08] font-extrabold tracking-[-0.035em] text-balance text-white drop-shadow-[0_3px_14px_rgb(0_0_0/0.4)] sm:text-[length:7.8cqi]"
           >
-            {/* nowrap keeps "Geolocation-Based" on one line. */}
-            <span className="block whitespace-nowrap">
-              <Words text="Geolocation-Based" start={0} />
+            <span className="block sm:whitespace-nowrap">
+              <Words text="Help is" start={0} />{" "}
+              <span
+                className="hero-word rounded-full bg-paper px-[0.4em] pb-[0.08em] whitespace-nowrap text-[#c8102e] shadow-[0_8px_24px_-8px_rgb(0_0_0/0.5)]"
+                style={{ "--i": 2 } as CSSProperties}
+              >
+                one tap away
+              </span>
             </span>
-            <span className="hero-accent block text-balance">
-              <Words text="Emergency and Assistance Coordination." start={1} />
+            <span className="block sm:whitespace-nowrap">
+              <Words text="anywhere in Cordova." start={3} />
             </span>
           </h1>
 
+          {/* Short, benefit-led description: what the app does for a resident. */}
           <p
-            className="animate-rise mt-5 h-[1.3em] font-display text-xl font-semibold text-muted sm:text-2xl"
+            className="animate-rise mt-6 max-w-xl text-lg leading-relaxed text-white/90 sm:text-xl"
             style={rise(520)}
           >
-            <RotatingText phrases={HERO_ROTATING} />
+            Send an SOS in one tap, report emergencies with your exact location, and find the nearest
+            evacuation center fast. CORDOVA RISKQ connects you to Cordova&apos;s responders in real time.
           </p>
 
-          <ul
-            className="animate-rise mt-5 flex flex-wrap justify-center gap-x-5 gap-y-2 font-mono text-xs text-muted lg:justify-start"
-            style={rise(600)}
-          >
-            {HERO_CHECKS.map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
-                <Check aria-hidden className="size-3.5 text-signal" />
-                {item}
-              </li>
-            ))}
-          </ul>
-
           {/* Never animated in: the Download button is visible from the very first paint. */}
-          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-            <DownloadButton describedBy="hero-download-status" className="glow-red sm:min-w-60" />
-            <a href="#video" className={buttonStyles.secondary}>
-              <Play aria-hidden className="size-4 fill-current" />
-              Watch the video
-            </a>
+          <div className="mt-8 flex w-full justify-center sm:w-auto lg:justify-start">
+            <DownloadButton className="glow-red min-h-14! w-full px-7! text-lg! sm:w-auto sm:min-w-72" />
           </div>
 
-          <p id="hero-download-status" className="mt-4 font-mono text-xs text-muted">
-            {release.available ? (
-              <>
-                Version {release.version} · Released {release.releaseDateLabel}
-                {release.fileSizeLabel ? ` · ${release.fileSizeLabel}` : null}
-              </>
-            ) : (
-              "The official Android APK has not been published yet. Check back on this page for the release."
-            )}
+          {/* Trust row: overlapping service icons beside a true fact about coverage. */}
+          <div
+            className="animate-rise mt-7 flex items-center gap-3"
+            style={rise(680)}
+          >
+            <ul aria-hidden className="flex -space-x-2.5">
+              {TRUST_ICONS.map((Icon, i) => (
+                <li
+                  key={i}
+                  className="flex size-9 items-center justify-center rounded-full bg-brand text-white ring-2 ring-[#2a0a10]"
+                >
+                  <Icon className="size-4" />
+                </li>
+              ))}
+            </ul>
+            <p className="text-left text-sm leading-snug text-white/85 sm:text-base">
+              <span className="font-extrabold text-white">All 13 barangays</span> of Cordova, Cebu,
+              <br className="hidden sm:block" /> covered by BDRRMO and MDRRMO responders.
+            </p>
+          </div>
+
+          <p className="animate-rise mt-4 text-xs text-white/60" style={rise(760)}>
+            Free on Android · Made for the people of Cordova
           </p>
         </div>
 

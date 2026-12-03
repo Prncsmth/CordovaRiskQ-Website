@@ -5,6 +5,7 @@ import { HorrorDivider } from "@/components/halloween/decor";
 import { HalloweenLayer } from "@/components/halloween/halloween-layer";
 import { Hero } from "@/components/hero";
 import { MotionGuard } from "@/components/motion-guard";
+import { PageBackground } from "@/components/page-background";
 import {
   AboutSection,
   FaqSection,
@@ -23,6 +24,7 @@ import { SiteHeader } from "@/components/site-header";
 export default function HomePage() {
   return (
     <>
+      <PageBackground />
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         {/* Section order set by the owner (see the redesign spec). */}

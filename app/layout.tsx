@@ -1,38 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo_Black, Inter, Sora, Unbounded } from "next/font/google";
+import { Archivo_Black, Public_Sans } from "next/font/google";
 import { HALLOWEEN_THEME_SCRIPT } from "@/lib/halloween";
 import { SITE, getSiteUrl } from "@/lib/site";
 import "./globals.css";
 import "./halloween.css";
 import "./halloween-horror.css";
 
-// Same typefaces as the mobile app: Sora for display text, Archivo Black for the wordmark.
-const sora = Sora({
-  variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  display: "swap",
-});
-
-// Inter for body text, navigation and labels.
-const inter = Inter({
-  variable: "--font-inter",
+// The site's one typeface (headings, body, labels): Public Sans, a civic face made for government services.
+const publicSans = Public_Sans({
+  variable: "--font-public-sans",
   subsets: ["latin"],
   display: "swap",
 });
 
+// The wordmark, as in the mobile app's header.
 const archivoBlack = Archivo_Black({
   variable: "--font-archivo-black",
   subsets: ["latin"],
   weight: "400",
-  display: "swap",
-});
-
-// Headlines: a wide, technical display face for the control-room design.
-const unbounded = Unbounded({
-  variable: "--font-unbounded",
-  subsets: ["latin"],
-  weight: ["600", "800"],
   display: "swap",
 });
 
@@ -68,7 +53,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#06121a",
+  // The white navbar sits at the top of the screen; the page itself is dark.
+  themeColor: "#ffffff",
   colorScheme: "dark",
 };
 
@@ -79,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // stays normal all year (reading the date here would make the page dynamic).
     <html
       lang="en"
-      className={`${inter.variable} ${sora.variable} ${archivoBlack.variable} ${unbounded.variable}`}
+      className={`${publicSans.variable} ${archivoBlack.variable}`}
       suppressHydrationWarning
     >
       <head>

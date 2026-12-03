@@ -153,14 +153,14 @@ export function TickerBand() {
         key={`${duplicate ? "b" : "a"}-${item}`}
         data-duplicate={duplicate ? "" : undefined}
         aria-hidden={duplicate || undefined}
-        className="flex items-center gap-6 px-3 font-mono text-xs font-semibold tracking-[0.16em] whitespace-nowrap text-white/90 uppercase"
+        className="flex items-center gap-6 px-3 font-mono text-xs font-semibold tracking-[0.16em] whitespace-nowrap text-ink uppercase"
       >
         {item}
-        <span aria-hidden className="size-1.5 rounded-full bg-signal" />
+        <span aria-hidden className="size-1.5 rounded-full bg-brand" />
       </li>
     ));
   return (
-    <section aria-label="App capabilities" data-loop="" className="signal-strip marquee overflow-hidden border-y border-signal/25 py-4">
+    <section aria-label="App capabilities" data-loop="" className="signal-strip marquee overflow-hidden border-y py-4">
       <ul className="marquee-track flex w-max gap-y-3">
         {row(false)}
         {row(true)}

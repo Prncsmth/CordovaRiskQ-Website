@@ -23,7 +23,7 @@ function ResponderCard({ item }: { item: ResponderClip }) {
   const { videoRef, active, onTime, seek } = useClipSteps(item.steps);
   return (
     <article className="flex h-full flex-col rounded-3xl border border-line bg-panel p-5">
-      <div className="rounded-2xl bg-[linear-gradient(160deg,#0f2733_0%,#0b1e29_45%,#081720_100%)] p-5 ring-1 ring-line">
+      <div className="rounded-2xl bg-[linear-gradient(160deg,rgb(0_0_0/0.35)_0%,rgb(0_0_0/0.2)_100%)] p-5 ring-1 ring-line">
         <PhoneFrame className="mx-auto w-full max-w-44 sm:max-w-52">
           <ShowcaseVideo clip={item.clip} label={`Responder app: ${item.title}`} videoRef={videoRef} onTime={onTime} />
         </PhoneFrame>

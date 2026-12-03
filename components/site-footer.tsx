@@ -4,7 +4,7 @@ import { FOOTER_LINKS, SITE } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-line bg-panel">
+    <footer className="border-t border-line bg-surface">
       <Reveal className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">

@@ -129,7 +129,7 @@ function ShowcasePanel({ item, onEnded }: { item: ShowcaseItem; onEnded: () => v
         </div>
       </div>
 
-      <div className="media-in relative flex items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#0f2733_0%,#0b1e29_45%,#081720_100%)] p-6 ring-1 ring-line sm:p-8">
+      <div className="media-in relative flex items-center justify-center overflow-hidden rounded-2xl bg-[linear-gradient(160deg,rgb(0_0_0/0.35)_0%,rgb(0_0_0/0.2)_100%)] p-6 ring-1 ring-line sm:p-8">
         <svg aria-hidden viewBox="0 0 400 400" className="pointer-events-none absolute -top-24 -right-24 size-80" fill="none">
           <circle cx="200" cy="200" r="190" stroke="#c8102e" strokeOpacity="0.1" />
           <circle cx="200" cy="200" r="140" stroke="#c8102e" strokeOpacity="0.14" />
